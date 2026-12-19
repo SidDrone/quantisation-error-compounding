@@ -2,7 +2,7 @@
 
 **Question.** Single-step benchmarks report a small accuracy loss for 4-bit models. Does that loss stay small over a long chain of dependent steps?
 
-**Chains.** Synthetic tasks where each step's answer is checkable and feeds the next step, so both per-step and end-to-end correctness are measured.
+**Chains.** Tasks where each step's answer is checkable and feeds the next step, so both per-step and end-to-end correctness are measured.
 
 **Controls.** Same prompts, decoding parameters and seeds at every precision; only the weights change.
 

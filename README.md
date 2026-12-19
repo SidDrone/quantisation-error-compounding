@@ -7,7 +7,7 @@ Quantised LLMs are usually evaluated on single-step benchmarks. A small per-step
 **Status: in progress.** The original study's code is being moved here from its working machine; the extensions below are being built.
 
 ## Parts
-1. **Compounding study:** per-step and end-to-end accuracy over synthetic reasoning chains of 5 to 50 steps, with prompt, decoding parameters and seed held fixed across precisions. A geometric error-propagation model separates per-step degradation from compounding. Bootstrap intervals throughout.
+1. **Compounding study:** per-step and end-to-end accuracy over reasoning chains of 5 to 50 steps, with prompt, decoding parameters and seed held fixed across precisions. A geometric error-propagation model separates per-step degradation from compounding. Bootstrap intervals throughout.
 2. **Layer sensitivity:** quantise one linear layer (or block) at a time on a fixed chain subset and rank layers by the long-chain accuracy they cost. Then keep the top-k at 8-bit (bitsandbytes `llm_int8_skip_modules` / per-module config), quantise the rest to 4-bit, and rerun the 20-step chains.
 3. **Serving:** serve FP16, INT8 and AWQ 4-bit with vLLM. Measure throughput, latency and memory at fixed batch settings, and turn the accuracy and cost results into a rule for choosing precision by chain length.
 
