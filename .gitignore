@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+results/raw/
+*.safetensors
+*.bin
+.DS_Store
